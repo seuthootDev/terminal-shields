@@ -12,7 +12,7 @@ test("unknown routes render an error badge and known routes still work", async (
   await once(server, "listening");
   const base = `http://127.0.0.1:${server.address().port}`;
 
-  for (const path of ["/pypi/dy/requests", "/npm/dd/express", "/github/stars/onlyuser", "/unknown"]) {
+  for (const path of ["/pypi/dy/requests", "/npm/dd/express", "/github/stars", "/unknown"]) {
     await t.test(path, async () => {
       const response = await fetch(base + path);
       assert.match(response.headers.get("content-type"), /^image\/svg\+xml/);

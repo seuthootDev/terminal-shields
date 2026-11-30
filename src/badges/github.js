@@ -49,7 +49,11 @@ export default [
   },
   { path: "/github/branches/:user/:repo", load: ({ params: p }) => fetchGithubBranches(p.user, p.repo) },
   { path: "/github/repo-size/:user/:repo", load: ({ params: p }) => fetchGithubRepoSize(p.user, p.repo) },
-  { path: "/github/v/release/:user/:repo", load: ({ params: p }) => fetchGithubRelease(p.user, p.repo) },
+  {
+    path: "/github/v/release/:user/:repo",
+    load: ({ params: p, query }) =>
+      fetchGithubRelease(p.user, p.repo, { includePrereleases: query.include_prereleases !== undefined })
+  },
   {
     path: "/github/actions/workflow/status/:user/:repo/:workflow",
     load: ({ params: p }) => fetchGithubWorkflowStatus(p.user, p.repo, p.workflow)
