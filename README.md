@@ -226,6 +226,7 @@ https://terminal-shields.vercel.app/bundlephobia/minzip/:package
 https://terminal-shields.vercel.app/jsdelivr/npm/:period/:package
 https://terminal-shields.vercel.app/pypi/l/:package
 https://terminal-shields.vercel.app/pypi/pyversions/:package
+https://terminal-shields.vercel.app/pypi/status/:package
 https://terminal-shields.vercel.app/pypi/format/:package
 https://terminal-shields.vercel.app/pypi/wheel/:package
 https://terminal-shields.vercel.app/crates/v/:crate
