@@ -236,8 +236,6 @@ Append `?label=` to any live service badge to replace its label, for example `/g
 
 `github/hacktoberfest/:year` follows the October event (UTC): before it starts it counts down (`3 days to go`), during October it shows PRs opened that month plus days left, and afterwards `is over! (N PRs)`. Open issues carrying the `?suggestion_label=` label (default `hacktoberfest`) are listed before and during the event.
 
-Example: `/open-vsx/dt/esbenp/prettier-vscode`.
-
 `wakatime/*` reads coding time from WakaTime's public badges, no API key needed. Take the user id (a UUID, not your username) from the badge snippet on your WakaTime profile, and project ids from "Project Badges" at [wakatime.com/share](https://wakatime.com/share); `wakatime/github/:owner/:repo` works for repos with WakaTime "Repo Badges" enabled.
 
 `npm/dw`, `npm/dm`, `npm/dy` show weekly / monthly / yearly downloads (`475M/month`). Scoped packages work too: `/npm/dm/@babel/core`.
@@ -277,7 +275,7 @@ Open `http://127.0.0.1:8000` — same generator UI as production.
 
 ## Contributing
 
-New badges are welcome, especially ones [Shields.io](https://shields.io) already has. Pick an open [`shields parity`](https://github.com/seuthootDev/terminal-shields/issues?q=is%3Aissue+is%3Aopen+label%3A%22shields+parity%22) or [`good first issue`](https://github.com/seuthootDev/terminal-shields/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) issue; each one says which files to touch. Run `npm test` before opening a PR.
+New badges are welcome, especially ones [Shields.io](https://shields.io) already has. Pick an open [`shields parity`](https://github.com/seuthootDev/terminal-shields/issues?q=is%3Aissue+is%3Aopen+label%3A%22shields+parity%22) or [`good first issue`](https://github.com/seuthootDev/terminal-shields/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) issue. Each badge is one new file in [`src/badges/`](src/badges/README.md), picked up automatically, so you never edit `src/server.js`. Run `npm test` before opening a PR.
 
 Not ready to code? That is fine too. Starring the repo or sharing a badge you made also helps other people find the project.
 
