@@ -227,6 +227,7 @@ https://terminal-shields.vercel.app/jsdelivr/npm/:period/:package
 https://terminal-shields.vercel.app/pypi/l/:package
 https://terminal-shields.vercel.app/pypi/pyversions/:package
 https://terminal-shields.vercel.app/pypi/format/:package
+https://terminal-shields.vercel.app/pypi/types/:package
 https://terminal-shields.vercel.app/pypi/wheel/:package
 https://terminal-shields.vercel.app/crates/v/:crate
 https://terminal-shields.vercel.app/crates/d/:crate
