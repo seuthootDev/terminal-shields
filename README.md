@@ -228,6 +228,7 @@ https://terminal-shields.vercel.app/pypi/l/:package
 https://terminal-shields.vercel.app/pypi/pyversions/:package
 https://terminal-shields.vercel.app/pypi/format/:package
 https://terminal-shields.vercel.app/pypi/wheel/:package
+https://terminal-shields.vercel.app/pypi/implementation/:package
 https://terminal-shields.vercel.app/crates/v/:crate
 https://terminal-shields.vercel.app/crates/d/:crate
 https://terminal-shields.vercel.app/crates/dr/:crate
