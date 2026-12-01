@@ -211,6 +211,7 @@ https://terminal-shields.vercel.app/pypi/v/:package
 https://terminal-shields.vercel.app/homebrew/v/:formula
 https://terminal-shields.vercel.app/homebrew/cask/v/:cask  (example: /homebrew/cask/v/visual-studio-code)
 https://terminal-shields.vercel.app/pypi/:interval/:package
+https://terminal-shields.vercel.app/homebrew/installs/:period/:formula  (dm: 30 days, dq: 90 days, dy: 365 days)
 https://terminal-shields.vercel.app/gem/v/:gem
 https://terminal-shields.vercel.app/gem/dt/:gem  (example: /gem/dt/rails)
 https://terminal-shields.vercel.app/cran/v/:pkg
