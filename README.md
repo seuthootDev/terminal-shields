@@ -217,6 +217,7 @@ https://terminal-shields.vercel.app/gem/v/:gem
 https://terminal-shields.vercel.app/gem/dt/:gem  (example: /gem/dt/rails)
 https://terminal-shields.vercel.app/nuget/v/:package
 https://terminal-shields.vercel.app/cran/v/:pkg
+https://terminal-shields.vercel.app/classicpress/:type/cp-version/:slug  (type: plugin or theme)
 https://terminal-shields.vercel.app/hexpm/dt/:package
 https://terminal-shields.vercel.app/docker/pulls/:user/:repo
 https://terminal-shields.vercel.app/maven-central/v/:group/:artifact
