@@ -50,7 +50,7 @@ function pickCacheSeconds(req, fallback) {
   return Math.min(Math.max(Math.round(parsed), fallback), 86400);
 }
 
-async function sendBadge(res, { label, message, color, theme, bg, logo, blink = false, maxAge = 3600 }) {
+async function sendBadge(res, { label, message, color, theme, bg, logo, logoColor, blink = false, maxAge = 3600 }) {
   let logoPath = null;
   if (logo) {
     try {
