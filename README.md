@@ -242,6 +242,7 @@ https://terminal-shields.vercel.app/crates/l/:crate  (example: /crates/l/serde)
 https://terminal-shields.vercel.app/crates/d/:crate
 https://terminal-shields.vercel.app/crates/dr/:crate
 https://terminal-shields.vercel.app/docker/v/:user/:repo
+https://terminal-shields.vercel.app/docker/stars/:user/:repo
 https://terminal-shields.vercel.app/packagist/v/:vendor/:package
 https://terminal-shields.vercel.app/packagist/dt/:vendor/:package
 https://terminal-shields.vercel.app/nuget/dt/:package
