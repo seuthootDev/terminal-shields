@@ -55,3 +55,8 @@ export function formatMetric(n) {
   }
   return `${sign}${Math.round(scaled)}${suffix}`;
 }
+
+// Download counters return { count, unit }; badges show them as "1.2M/month".
+export function formatDownloads(data) {
+  return { ...data, message: `${formatMetric(data.count)}/${data.unit}` };
+}

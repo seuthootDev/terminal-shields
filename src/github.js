@@ -3,7 +3,7 @@ import { formatKbSize, formatRelativeDate } from "./format.js";
 const GITHUB_API = "https://api.github.com";
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-function githubHeaders() {
+export function githubHeaders() {
   const headers = {
     Accept: "application/vnd.github+json",
     "User-Agent": "terminal-shields",
@@ -14,7 +14,15 @@ function githubHeaders() {
   return headers;
 }
 
-async function fetchRepo(user, repo) {
+/** GET a GitHub REST path (e.g. "/repos/o/r/tags?per_page=1"); 404 throws `${notFound}`. Returns { json, res }. */
+export async function githubGet(path, notFound = "repo not found") {
+  const res = await fetch(`${GITHUB_API}${path}`, { headers: githubHeaders() });
+  if (res.status === 404) throw new Error(notFound);
+  if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+  return { json: await res.json(), res };
+}
+
+export async function fetchRepo(user, repo) {
   const url = `${GITHUB_API}/repos/${encodeURIComponent(user)}/${encodeURIComponent(repo)}`;
   const res = await fetch(url, { headers: githubHeaders() });
   if (res.status === 404) {
@@ -234,12 +242,31 @@ export async function fetchGithubBranches(user, repo) {
   };
 }
 
-export async function fetchGithubRelease(user, repo) {
-  const latestUrl = `${GITHUB_API}/repos/${encodeURIComponent(user)}/${encodeURIComponent(repo)}/releases/latest`;
-  const latestRes = await fetch(latestUrl, { headers: githubHeaders() });
-  if (latestRes.ok) {
-    const data = await latestRes.json();
-    return { label: "release", message: data.tag_name, color: "blue" };
+/**
+ * Latest release tag. `/releases/latest` skips pre-releases; with
+ * `includePrereleases` the newest non-draft release wins (orange when it is a
+ * pre-release, like Shields). Falls back to the newest tag.
+ */
+export async function fetchGithubRelease(user, repo, { includePrereleases = false } = {}) {
+  const releasesUrl = `${GITHUB_API}/repos/${encodeURIComponent(user)}/${encodeURIComponent(repo)}/releases`;
+  if (includePrereleases) {
+    const listRes = await fetch(`${releasesUrl}?per_page=10`, { headers: githubHeaders() });
+    if (listRes.status === 404) {
+      throw new Error("repo not found");
+    }
+    if (!listRes.ok) {
+      throw new Error(`GitHub API ${listRes.status}`);
+    }
+    const release = (await listRes.json()).find((r) => !r.draft && r.tag_name);
+    if (release) {
+      return { label: "release", message: release.tag_name, color: release.prerelease ? "orange" : "blue" };
+    }
+  } else {
+    const latestRes = await fetch(`${releasesUrl}/latest`, { headers: githubHeaders() });
+    if (latestRes.ok) {
+      const data = await latestRes.json();
+      return { label: "release", message: data.tag_name, color: "blue" };
+    }
   }
 
   const tagsUrl = `${GITHUB_API}/repos/${encodeURIComponent(user)}/${encodeURIComponent(repo)}/tags?per_page=1`;

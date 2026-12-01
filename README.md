@@ -58,8 +58,11 @@ Live GitHub / npm:
 - npm license: ![npm license](https://terminal-shields.vercel.app/npm/l/express)
 - Homebrew formula version: ![homebrew](https://terminal-shields.vercel.app/homebrew/v/git)
 - PyPI package: ![pypi](https://terminal-shields.vercel.app/pypi/v/requests)
+- Open VSX extension version: ![open vsx](https://terminal-shields.vercel.app/open-vsx/v/esbenp/prettier-vscode)
 - PyPI downloads: ![pypi downloads](https://terminal-shields.vercel.app/pypi/dm/requests)
+- CRAN package version: ![cran](https://terminal-shields.vercel.app/cran/v/ggplot2)
 - Docker pulls: ![docker pulls](https://terminal-shields.vercel.app/docker/pulls/_/alpine)
+- Maven Central artifact version: ![maven-central](https://terminal-shields.vercel.app/maven-central/v/org.apache.commons/commons-lang3)
 - Docker last updated: ![docker last updated](https://terminal-shields.vercel.app/docker/last-updated/_/alpine)
 - custom JSON endpoint: ![endpoint](https://terminal-shields.vercel.app/endpoint?url=https%3A%2F%2Fshields.redsparr0w.com%2F2473%2Fmonday)
 - endpoint with message override: ![endpoint override](https://terminal-shields.vercel.app/endpoint?url=https%3A%2F%2Fshields.redsparr0w.com%2F2473%2Fmonday&message=custom%20message)
@@ -166,27 +169,88 @@ https://terminal-shields.vercel.app/github/actions/workflow/status/:user/:repo/:
 https://terminal-shields.vercel.app/github/commit-activity/:interval/:user/:repo?branch=main
 https://terminal-shields.vercel.app/github/languages/top/:user/:repo
 https://terminal-shields.vercel.app/github/hacktoberfest/:year/:user/:repo?suggestion_label=hacktoberfest
+https://terminal-shields.vercel.app/github/v/tag/:user/:repo?sort=semver&filter=v1.*&include_prereleases
+https://terminal-shields.vercel.app/github/v/release/:user/:repo?include_prereleases
+https://terminal-shields.vercel.app/github/release-date/:user/:repo
+https://terminal-shields.vercel.app/github/downloads/:user/:repo/total
+https://terminal-shields.vercel.app/github/downloads/:user/:repo/:tag/total
+https://terminal-shields.vercel.app/github/issues-closed/:user/:repo
+https://terminal-shields.vercel.app/github/issues-pr-closed/:user/:repo
+https://terminal-shields.vercel.app/github/created-at/:user/:repo
+https://terminal-shields.vercel.app/github/stars/:user
+https://terminal-shields.vercel.app/github/commits-since/:user/:repo/:version/:branch?
+https://terminal-shields.vercel.app/github/package-json/v/:user/:repo?branch=main
+https://terminal-shields.vercel.app/github/go-mod/go-version/:user/:repo?branch=main
+https://terminal-shields.vercel.app/github/languages/count/:user/:repo
+https://terminal-shields.vercel.app/github/languages/code-size/:user/:repo
+https://terminal-shields.vercel.app/github/sponsors/:user
+https://terminal-shields.vercel.app/github/discussions/:user/:repo
+https://terminal-shields.vercel.app/github/check-runs/:user/:repo/:ref
+https://terminal-shields.vercel.app/github/labels/:user/:repo/:name
+https://terminal-shields.vercel.app/github/size/:user/:repo/:path?branch=main
+https://terminal-shields.vercel.app/github/milestones/:state/:user/:repo
+https://terminal-shields.vercel.app/github/directory-file-count/:user/:repo/:path?type=file&extension=js
+https://terminal-shields.vercel.app/github/deployments/:user/:repo/:environment
+https://terminal-shields.vercel.app/github/gist/last-commit/:gistId
+https://terminal-shields.vercel.app/github/gist/stars/:gistId
+https://terminal-shields.vercel.app/github/:kind/detail/:property/:user/:repo/:number  (title, author, label, comments, age, last-update, milestone)
 https://terminal-shields.vercel.app/wakatime/user/:user
 https://terminal-shields.vercel.app/wakatime/user/:user/project/:project
 https://terminal-shields.vercel.app/wakatime/github/:owner/:repo
 https://terminal-shields.vercel.app/website?url=https://example.com
+https://terminal-shields.vercel.app/wordpress/plugin/v/:slug
 https://terminal-shields.vercel.app/npm/v/:package
 https://terminal-shields.vercel.app/npm/v/@:scope/:package
 https://terminal-shields.vercel.app/npm/v/:package/:tag
 https://terminal-shields.vercel.app/npm/:interval/:package
 https://terminal-shields.vercel.app/npm/l/:package
+https://terminal-shields.vercel.app/pub/v/:package
 https://terminal-shields.vercel.app/pypi/v/:package
 https://terminal-shields.vercel.app/homebrew/v/:formula
 https://terminal-shields.vercel.app/pypi/:interval/:package
 https://terminal-shields.vercel.app/gem/v/:gem
+https://terminal-shields.vercel.app/cran/v/:pkg
+https://terminal-shields.vercel.app/hexpm/dt/:package
 https://terminal-shields.vercel.app/docker/pulls/:user/:repo
+https://terminal-shields.vercel.app/maven-central/v/:group/:artifact
 https://terminal-shields.vercel.app/docker/last-updated/:user/:repo/:tag?
 https://terminal-shields.vercel.app/docker/image-size/:user/:repo/:tag?
+https://terminal-shields.vercel.app/open-vsx/v/:namespace/:extension
+https://terminal-shields.vercel.app/open-vsx/dt/:namespace/:extension
+https://terminal-shields.vercel.app/npm/dt/:package
+https://terminal-shields.vercel.app/npm/types/:package
+https://terminal-shields.vercel.app/npm/unpacked-size/:package
+https://terminal-shields.vercel.app/node/v/:package
+https://terminal-shields.vercel.app/bundlephobia/min/:package
+https://terminal-shields.vercel.app/bundlephobia/minzip/:package
+https://terminal-shields.vercel.app/jsdelivr/npm/:period/:package
+https://terminal-shields.vercel.app/pypi/l/:package
+https://terminal-shields.vercel.app/pypi/pyversions/:package
+https://terminal-shields.vercel.app/pypi/format/:package
+https://terminal-shields.vercel.app/pypi/wheel/:package
+https://terminal-shields.vercel.app/crates/v/:crate
+https://terminal-shields.vercel.app/crates/d/:crate
+https://terminal-shields.vercel.app/crates/dr/:crate
+https://terminal-shields.vercel.app/docker/v/:user/:repo
+https://terminal-shields.vercel.app/packagist/v/:vendor/:package
+https://terminal-shields.vercel.app/packagist/dt/:vendor/:package
+https://terminal-shields.vercel.app/nuget/dt/:package
+https://terminal-shields.vercel.app/hexpm/v/:package
+https://terminal-shields.vercel.app/conda/v/:channel/:package
+https://terminal-shields.vercel.app/conda/d/:channel/:package
+https://terminal-shields.vercel.app/aur/version/:package
+https://terminal-shields.vercel.app/aur/votes/:package
+https://terminal-shields.vercel.app/amo/v/:addon
+https://terminal-shields.vercel.app/amo/users/:addon
+https://terminal-shields.vercel.app/visual-studio-marketplace/v/:extensionId
+https://terminal-shields.vercel.app/visual-studio-marketplace/i/:extensionId
+https://terminal-shields.vercel.app/f-droid/v/:appId
+https://terminal-shields.vercel.app/discord/:serverId
 https://terminal-shields.vercel.app/endpoint?url=https://example.com/badge.json
 https://terminal-shields.vercel.app/badge/dynamic/json?url=https://example.com/data.json&query=$.version
 ```
 
-Append `?label=` to any live service badge to replace its label, for example `/github/stars/USER/REPO?label=likes`. An empty or missing value keeps the service's own label.
+Append `?label=` to any live service badge to replace its label, for example `/github/stars/USER/REPO?label=likes`. An empty or missing value keeps the service's own label. Append `?cacheSeconds=` to any live service badge to keep it cached longer, for example `/github/stars/USER/REPO?cacheSeconds=3600`. It can only raise the cache time above the 1800s default, up to one day (86400s); a smaller or invalid value is ignored.
 
 ```markdown
 ![stars](https://terminal-shields.vercel.app/github/stars/USER/REPO)
@@ -265,7 +329,7 @@ Open `http://127.0.0.1:8000` — same generator UI as production.
 
 ## Contributing
 
-New badges are welcome, especially ones [Shields.io](https://shields.io) already has. Pick an open [`shields parity`](https://github.com/seuthootDev/terminal-shields/issues?q=is%3Aissue+is%3Aopen+label%3A%22shields+parity%22) or [`good first issue`](https://github.com/seuthootDev/terminal-shields/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) issue; each one says which files to touch. Run `npm test` before opening a PR.
+New badges are welcome, especially ones [Shields.io](https://shields.io) already has. Pick an open [`shields parity`](https://github.com/seuthootDev/terminal-shields/issues?q=is%3Aissue+is%3Aopen+label%3A%22shields+parity%22) or [`good first issue`](https://github.com/seuthootDev/terminal-shields/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) issue. Each badge is one new file in [`src/badges/`](src/badges/README.md), picked up automatically, so you never edit `src/server.js`. Run `npm test` before opening a PR.
 
 Not ready to code? That is fine too. Starring the repo or sharing a badge you made also helps other people find the project.
 
