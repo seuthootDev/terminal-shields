@@ -61,6 +61,7 @@ Live GitHub / npm:
 - PyPI package: ![pypi](https://terminal-shields.vercel.app/pypi/v/requests)
 - Open VSX extension version: ![open vsx](https://terminal-shields.vercel.app/open-vsx/v/esbenp/prettier-vscode)
 - PyPI downloads: ![pypi downloads](https://terminal-shields.vercel.app/pypi/dm/requests)
+- NuGet package: ![nuget](https://terminal-shields.vercel.app/nuget/v/newtonsoft.json)
 - CRAN package version: ![cran](https://terminal-shields.vercel.app/cran/v/ggplot2)
 - Docker pulls: ![docker pulls](https://terminal-shields.vercel.app/docker/pulls/_/alpine)
 - Maven Central artifact version: ![maven-central](https://terminal-shields.vercel.app/maven-central/v/org.apache.commons/commons-lang3)
@@ -214,6 +215,7 @@ https://terminal-shields.vercel.app/pypi/:interval/:package
 https://terminal-shields.vercel.app/homebrew/installs/:period/:formula  (dm: 30 days, dq: 90 days, dy: 365 days)
 https://terminal-shields.vercel.app/gem/v/:gem
 https://terminal-shields.vercel.app/gem/dt/:gem  (example: /gem/dt/rails)
+https://terminal-shields.vercel.app/nuget/v/:package
 https://terminal-shields.vercel.app/cran/v/:pkg
 https://terminal-shields.vercel.app/hexpm/dt/:package
 https://terminal-shields.vercel.app/docker/pulls/:user/:repo
@@ -311,6 +313,7 @@ Append `?label=` to any live service badge to replace its label, for example `/g
 `pypi/v` shows the latest PyPI release; `pypi/dd`, `pypi/dw`, `pypi/dm` show daily / weekly / monthly downloads from [pypistats](https://pypistats.org).
 
 `gem/v` shows the latest version returned by [RubyGems](https://rubygems.org/).
+`nuget/v` shows the latest stable NuGet version.
 
 `docker/pulls` and `docker/last-updated` read Docker Hub; use `_` as the user for official images (`/docker/pulls/_/alpine`). `last-updated` shows the newest push across all tags, or one tag's push when you append it (`/docker/last-updated/_/alpine/latest`).
 
