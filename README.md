@@ -198,6 +198,7 @@ https://terminal-shields.vercel.app/github/gist/last-commit/:gistId
 https://terminal-shields.vercel.app/github/gist/stars/:gistId
 https://terminal-shields.vercel.app/github/:kind/detail/:property/:user/:repo/:number  (title, author, label, comments, age, last-update, milestone)
 https://terminal-shields.vercel.app/wakatime/user/:user
+https://terminal-shields.vercel.app/outagedeck/status/:provider
 https://terminal-shields.vercel.app/wakatime/user/:user/project/:project
 https://terminal-shields.vercel.app/wakatime/github/:owner/:repo
 https://terminal-shields.vercel.app/website?url=https://example.com
