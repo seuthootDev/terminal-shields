@@ -50,6 +50,7 @@ Live GitHub / npm:
 - commit activity: ![gh commit activity](https://terminal-shields.vercel.app/github/commit-activity/m/badges/shields)
 - top language: ![gh top language](https://terminal-shields.vercel.app/github/languages/top/badges/shields)
 - Hacktoberfest: ![hacktoberfest](https://terminal-shields.vercel.app/github/hacktoberfest/2026/badges/shields?suggestion_label=hacktoberfest)
+- Codecov coverage: ![codecov](https://terminal-shields.vercel.app/codecov/c/github/codecov/example-python)
 - WakaTime repo time: ![wakatime](https://terminal-shields.vercel.app/wakatime/github/wakatime/sublime-wakatime)
 - live demo: ![live demo](https://terminal-shields.vercel.app/website?url=https%3A%2F%2Fterminal-shields.vercel.app)
 - npm package: ![npm](https://terminal-shields.vercel.app/npm/v/express)
@@ -102,7 +103,7 @@ Also accepts hex: `?bg=1a1a2e`
 
 ### Logos (`?logo=`) — Simple Icons, monochrome
 
-Icons from [Simple Icons](https://simpleicons.org) are painted the **same color as the text** (terminal look). Use the icon slug (`qt`, `react`, `typescript`, …).
+Icons from [Simple Icons](https://simpleicons.org) are painted the **same color as the text** (terminal look). Use the icon slug (`qt`, `react`, `typescript`, …). Add `?logoColor=<colour>` to paint the logo in a different colour instead — a named colour (`?logoColor=red`) or a hex value (`?logoColor=00ff00`); a missing or unknown value keeps the text colour.
 
 ![qt](https://terminal-shields.vercel.app/badge/qml-41CD52?logo=qt&theme=amber)
 ![react](https://terminal-shields.vercel.app/badge/react-18-blue?logo=react&theme=amber)
@@ -170,6 +171,7 @@ https://terminal-shields.vercel.app/github/actions/workflow/status/:user/:repo/:
 https://terminal-shields.vercel.app/github/commit-activity/:interval/:user/:repo?branch=main
 https://terminal-shields.vercel.app/github/languages/top/:user/:repo
 https://terminal-shields.vercel.app/github/hacktoberfest/:year/:user/:repo?suggestion_label=hacktoberfest
+https://terminal-shields.vercel.app/codecov/c/github/:user/:repo
 https://terminal-shields.vercel.app/github/v/tag/:user/:repo?sort=semver&filter=v1.*&include_prereleases
 https://terminal-shields.vercel.app/github/v/release/:user/:repo?include_prereleases
 https://terminal-shields.vercel.app/github/release-date/:user/:repo
@@ -208,13 +210,17 @@ https://terminal-shields.vercel.app/npm/l/:package
 https://terminal-shields.vercel.app/pub/v/:package
 https://terminal-shields.vercel.app/pypi/v/:package
 https://terminal-shields.vercel.app/homebrew/v/:formula
+https://terminal-shields.vercel.app/homebrew/cask/v/:cask  (example: /homebrew/cask/v/visual-studio-code)
 https://terminal-shields.vercel.app/pypi/:interval/:package
+https://terminal-shields.vercel.app/homebrew/installs/:period/:formula  (dm: 30 days, dq: 90 days, dy: 365 days)
 https://terminal-shields.vercel.app/gem/v/:gem
+https://terminal-shields.vercel.app/gem/dt/:gem  (example: /gem/dt/rails)
 https://terminal-shields.vercel.app/nuget/v/:package
 https://terminal-shields.vercel.app/cran/v/:pkg
 https://terminal-shields.vercel.app/hexpm/dt/:package
 https://terminal-shields.vercel.app/docker/pulls/:user/:repo
 https://terminal-shields.vercel.app/maven-central/v/:group/:artifact
+https://terminal-shields.vercel.app/cocoapods/v/:pod  (example: /cocoapods/v/Alamofire)
 https://terminal-shields.vercel.app/docker/last-updated/:user/:repo/:tag?
 https://terminal-shields.vercel.app/docker/image-size/:user/:repo/:tag?
 https://terminal-shields.vercel.app/open-vsx/v/:namespace/:extension
@@ -228,12 +234,17 @@ https://terminal-shields.vercel.app/bundlephobia/minzip/:package
 https://terminal-shields.vercel.app/jsdelivr/npm/:period/:package
 https://terminal-shields.vercel.app/pypi/l/:package
 https://terminal-shields.vercel.app/pypi/pyversions/:package
+https://terminal-shields.vercel.app/pypi/status/:package
 https://terminal-shields.vercel.app/pypi/format/:package
+https://terminal-shields.vercel.app/pypi/types/:package
 https://terminal-shields.vercel.app/pypi/wheel/:package
+https://terminal-shields.vercel.app/pypi/implementation/:package
 https://terminal-shields.vercel.app/crates/v/:crate
+https://terminal-shields.vercel.app/crates/l/:crate  (example: /crates/l/serde)
 https://terminal-shields.vercel.app/crates/d/:crate
 https://terminal-shields.vercel.app/crates/dr/:crate
 https://terminal-shields.vercel.app/docker/v/:user/:repo
+https://terminal-shields.vercel.app/docker/stars/:user/:repo
 https://terminal-shields.vercel.app/packagist/v/:vendor/:package
 https://terminal-shields.vercel.app/packagist/dt/:vendor/:package
 https://terminal-shields.vercel.app/nuget/dt/:package
@@ -272,6 +283,7 @@ Append `?label=` to any live service badge to replace its label, for example `/g
 ![commit activity](https://terminal-shields.vercel.app/github/commit-activity/m/USER/REPO)
 ![top language](https://terminal-shields.vercel.app/github/languages/top/USER/REPO)
 ![hacktoberfest](https://terminal-shields.vercel.app/github/hacktoberfest/2026/USER/REPO)
+![codecov](https://terminal-shields.vercel.app/codecov/c/github/USER/REPO)
 ![wakatime](https://terminal-shields.vercel.app/wakatime/github/USER/REPO)
 ![live demo](https://terminal-shields.vercel.app/website?url=https%3A%2F%2Fyour-demo.example.com)
 ![npm](https://terminal-shields.vercel.app/npm/v/express)
