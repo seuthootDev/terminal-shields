@@ -235,6 +235,7 @@ https://terminal-shields.vercel.app/pypi/status/:package
 https://terminal-shields.vercel.app/pypi/format/:package
 https://terminal-shields.vercel.app/pypi/types/:package
 https://terminal-shields.vercel.app/pypi/wheel/:package
+https://terminal-shields.vercel.app/pypi/implementation/:package
 https://terminal-shields.vercel.app/crates/v/:crate
 https://terminal-shields.vercel.app/crates/l/:crate  (example: /crates/l/serde)
 https://terminal-shields.vercel.app/crates/d/:crate
