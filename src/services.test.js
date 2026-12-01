@@ -1,15 +1,18 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
+import { fetchCranVersion } from "./cran.js";
 import { queryJson } from "./dynamic.js";
 import { fetchDockerImageSize } from "./docker.js";
 import { parseEndpointPayload } from "./endpoint.js";
 import { formatMetric } from "./format.js";
 import { fetchGithubFollowers, hacktoberfestMessage, hacktoberfestPhase, isContributorListTooLarge, issueDetailState, parseDraftFilter, topLanguage } from "./github.js";
 import { fetchHomebrewVersion } from "./homebrew.js";
+import { fetchMavenVersion } from "./maven.js";
 import { licenseColor, npmLicenses } from "./npm.js";
 import { pickLatestStableVersion } from "./nuget.js";
 import { fetchRubyGemsVersion } from "./rubygems.js";
+import { fetchOpenVsxVersion } from "./openvsx.js";
 import { parseWakatimeSvg } from "./wakatime.js";
 
 test("RubyGems version uses the published gem version", async (t) => {
@@ -146,6 +149,23 @@ test("license color: copyleft orange, permissive green, none grey", () => {
   assert.equal(licenseColor([]), "lightgrey");
 });
 
+test("CRAN package badge reads the public version metadata", async (t) => {
+  const mockedFetch = t.mock.method(globalThis, "fetch", async () =>
+    new Response(JSON.stringify({"Version":"4.0.1"}))
+  );
+  assert.deepEqual(await fetchCranVersion("ggplot2"), {
+    label: "cran",
+    message: "v4.0.1",
+    color: "blue"
+  });
+  assert.equal(mockedFetch.mock.calls[0].arguments[0], "https://crandb.r-pkg.org/ggplot2");
+});
+
+test("CRAN package badge reports missing resources", async (t) => {
+  t.mock.method(globalThis, "fetch", async () => new Response(null, { status: 404 }));
+  await assert.rejects(fetchCranVersion("ggplot2"), /package not found/);
+});
+
 test("dynamic json query joins matches", () => {
   const doc = { name: "x", version: "1.2.3", tags: ["a", "b"], nested: { n: 0 } };
   assert.equal(queryJson(doc, "$.version"), "1.2.3");
@@ -161,6 +181,29 @@ test("dynamic json query refuses script expressions", () => {
   assert.throws(() => queryJson(doc, "$.items[?(@.v > 1)]"));
 });
 
+test("Maven Central artifact badge reads the public version metadata", async (t) => {
+  const mockedFetch = t.mock.method(globalThis, "fetch", async () =>
+    new Response("<metadata><versioning><release>3.17.0</release><latest>3.18.0-SNAPSHOT</latest></versioning></metadata>")
+  );
+  assert.deepEqual(await fetchMavenVersion("org.apache.commons", "commons-lang3"), {
+    label: "maven-central",
+    message: "v3.17.0",
+    color: "blue"
+  });
+  assert.equal(mockedFetch.mock.calls[0].arguments[0], "https://repo1.maven.org/maven2/org/apache/commons/commons-lang3/maven-metadata.xml");
+});
+
+test("Maven Central badge falls back to latest when release is absent", async (t) => {
+  t.mock.method(globalThis, "fetch", async () => new Response("<metadata><versioning><latest>3.16.0</latest></versioning></metadata>"));
+  const badge = await fetchMavenVersion("org.apache.commons", "commons-lang3");
+  assert.equal(badge.message, "v3.16.0");
+});
+
+test("Maven Central artifact badge reports missing resources", async (t) => {
+  t.mock.method(globalThis, "fetch", async () => new Response(null, { status: 404 }));
+  await assert.rejects(fetchMavenVersion("org.apache.commons", "commons-lang3"), /artifact not found/);
+});
+
 test("issue/PR detail state mirrors Shields, including drafts", () => {
   const pr = (extra) => issueDetailState({ pull_request: {}, ...extra }, "pulls", 7);
   assert.deepEqual(pr({ state: "open", draft: true }), { label: "pull request 7", message: "draft", color: "gray" });
@@ -173,6 +216,23 @@ test("issue/PR detail state mirrors Shields, including drafts", () => {
   assert.equal(issue({ state: "closed", state_reason: "not_planned" }).message, "not planned");
   // /issues/:n also serves PRs; the pull_request key marks them
   assert.equal(issueDetailState({ state: "open", pull_request: { draft: true } }, "issues", 3).message, "draft");
+});
+
+test("Open VSX extension badge reads the public version metadata", async (t) => {
+  const mockedFetch = t.mock.method(globalThis, "fetch", async () =>
+    new Response(JSON.stringify({"version":"11.0.0"}))
+  );
+  assert.deepEqual(await fetchOpenVsxVersion("esbenp", "prettier-vscode"), {
+    label: "open vsx",
+    message: "v11.0.0",
+    color: "blue"
+  });
+  assert.equal(mockedFetch.mock.calls[0].arguments[0], "https://open-vsx.org/api/esbenp/prettier-vscode");
+});
+
+test("Open VSX extension badge reports missing resources", async (t) => {
+  t.mock.method(globalThis, "fetch", async () => new Response(null, { status: 404 }));
+  await assert.rejects(fetchOpenVsxVersion("esbenp", "prettier-vscode"), /extension not found/);
 });
 
 test("wakatime value is the visible text before the link", () => {
