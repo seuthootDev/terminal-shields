@@ -255,4 +255,3 @@ test("github followers fetcher returns the count and reports a missing user", as
     globalThis.fetch = realFetch;
   }
 });
-
