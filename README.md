@@ -50,7 +50,7 @@ Live GitHub / npm:
 - commit activity: ![gh commit activity](https://terminal-shields.vercel.app/github/commit-activity/m/badges/shields)
 - top language: ![gh top language](https://terminal-shields.vercel.app/github/languages/top/badges/shields)
 - Hacktoberfest: ![hacktoberfest](https://terminal-shields.vercel.app/github/hacktoberfest/2026/badges/shields?suggestion_label=hacktoberfest)
-- Codecov coverage: ![codecov](https://terminal-shields.vercel.app/codecov/c/github/badges/shields)
+- Codecov coverage: ![codecov](https://terminal-shields.vercel.app/codecov/c/github/codecov/example-python)
 - WakaTime repo time: ![wakatime](https://terminal-shields.vercel.app/wakatime/github/wakatime/sublime-wakatime)
 - live demo: ![live demo](https://terminal-shields.vercel.app/website?url=https%3A%2F%2Fterminal-shields.vercel.app)
 - npm package: ![npm](https://terminal-shields.vercel.app/npm/v/express)
