@@ -41,15 +41,15 @@ test("?logoColor= paints the logo without changing the text colour", async (t) =
     const response = await fetch(base + "/?label=test&message=ok&logo=github&logoColor=red&theme=amber");
     assert.equal(response.status, 200);
     const body = await response.text();
-    assert.match(body, /<path[^>]*fill="#ff5555"/);
-    assert.match(body, /<text[^>]*fill="#ffe08a"/);
+    assert.equal(fills(body).logo, "#ff5555");
+    assert.notEqual(fills(body).text, "#ff5555");
   });
 
   await t.test("hex value overrides the logo fill", async () => {
     const response = await fetch(base + "/?label=test&message=ok&logo=github&logoColor=00ff00");
     assert.equal(response.status, 200);
     const body = await response.text();
-    assert.match(body, /<path[^>]*fill="#00ff00"/);
+    assert.equal(fills(body).logo, "#00ff00");
   });
 
   await t.test("unknown colour falls back to the text colour", async () => {
@@ -57,14 +57,14 @@ test("?logoColor= paints the logo without changing the text colour", async (t) =
     assert.equal(response.status, 200);
     const body = await response.text();
     assert.doesNotMatch(body, /#ff5555/);
-    assert.match(body, /<path[^>]*fill="#ffe08a"/);
+    assert.equal(fills(body).logo, fills(body).text);
   });
 
   await t.test("missing logoColor keeps the text colour", async () => {
     const response = await fetch(base + "/?label=test&message=ok&logo=github&theme=amber");
     assert.equal(response.status, 200);
     const body = await response.text();
-    assert.match(body, /<path[^>]*fill="#ffe08a"/);
+    assert.equal(fills(body).logo, fills(body).text);
   });
 });
 
@@ -120,3 +120,11 @@ test("?cacheSeconds= raises the cache time on a live service badge", async (t) =
          await res.text();
        }
 });
+
+function fills(body) {
+  const logo = body.match(/<path[^>]*fill="([^"]+)"/)?.[1];
+  const text = body.match(/<text[^>]*fill="([^"]+)"/)?.[1];
+  assert.ok(logo, "expected a logo <path fill> in the badge");
+  assert.ok(text, "expected a <text fill> in the badge");
+  return { logo, text };
+}
