@@ -13,6 +13,14 @@ test("parses label-message-color", () => {
   });
 });
 
+test("parses a CSS named color in a badge path", () => {
+  assert.deepEqual(parseBadgePath("build-passing-purple"), {
+    label: "build",
+    message: "passing",
+    color: "purple"
+  });
+});
+
 test("parses message-color only", () => {
   assert.deepEqual(parseBadgePath("just_the_message-8A2BE2"), {
     label: "",
