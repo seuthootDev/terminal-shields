@@ -187,6 +187,7 @@ https://terminal-shields.vercel.app/github/go-mod/go-version/:user/:repo?branch=
 https://terminal-shields.vercel.app/github/languages/count/:user/:repo
 https://terminal-shields.vercel.app/github/languages/code-size/:user/:repo
 https://terminal-shields.vercel.app/github/sponsors/:user
+https://terminal-shields.vercel.app/liberapay/receives/:entity  (example: /liberapay/receives/Liberapay)
 https://terminal-shields.vercel.app/github/discussions/:user/:repo
 https://terminal-shields.vercel.app/github/check-runs/:user/:repo/:ref
 https://terminal-shields.vercel.app/github/labels/:user/:repo/:name
@@ -223,6 +224,7 @@ https://terminal-shields.vercel.app/hexpm/dt/:package
 https://terminal-shields.vercel.app/docker/pulls/:user/:repo
 https://terminal-shields.vercel.app/maven-central/v/:group/:artifact
 https://terminal-shields.vercel.app/cocoapods/v/:pod  (example: /cocoapods/v/Alamofire)
+https://terminal-shields.vercel.app/clojars/v/:clojar  (group/artifact or artifact, example: /clojars/v/metosin/reitit)
 https://terminal-shields.vercel.app/react-native-directory/:package
 https://terminal-shields.vercel.app/react-native-directory/@:scope/:package
 https://terminal-shields.vercel.app/docker/last-updated/:user/:repo/:tag?
@@ -258,6 +260,7 @@ https://terminal-shields.vercel.app/conda/d/:channel/:package
 https://terminal-shields.vercel.app/aur/version/:package
 https://terminal-shields.vercel.app/aur/votes/:package
 https://terminal-shields.vercel.app/amo/v/:addon
+https://terminal-shields.vercel.app/modrinth/dt/:projectId  (slug or ID, example: /modrinth/dt/sodium)
 https://terminal-shields.vercel.app/amo/users/:addon
 https://terminal-shields.vercel.app/visual-studio-marketplace/v/:extensionId
 https://terminal-shields.vercel.app/visual-studio-marketplace/i/:extensionId
