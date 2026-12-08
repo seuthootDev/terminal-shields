@@ -258,6 +258,7 @@ https://terminal-shields.vercel.app/conda/d/:channel/:package
 https://terminal-shields.vercel.app/aur/version/:package
 https://terminal-shields.vercel.app/aur/votes/:package
 https://terminal-shields.vercel.app/amo/v/:addon
+https://terminal-shields.vercel.app/modrinth/dt/:projectId  (slug or ID, example: /modrinth/dt/sodium)
 https://terminal-shields.vercel.app/amo/users/:addon
 https://terminal-shields.vercel.app/visual-studio-marketplace/v/:extensionId
 https://terminal-shields.vercel.app/visual-studio-marketplace/i/:extensionId
