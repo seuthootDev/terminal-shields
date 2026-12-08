@@ -11,6 +11,23 @@ Same URL idea as [Shields](https://shields.io). Different look: monospace, glow,
 [![license](https://terminal-shields.vercel.app/github/license/seuthootDev/terminal-shields?logo=opensourceinitiative&theme=green)](./LICENSE)
 [![npm](https://terminal-shields.vercel.app/npm/v/express)](https://terminal-shields.vercel.app)
 
+## Stack — several badges in one terminal window
+
+`/stack` draws up to 8 badges as prompt lines of a single terminal window. Each `b` is the path of a badge this service already serves (static or live), in display order:
+
+![stack](https://terminal-shields.vercel.app/stack?b=%2Fgithub%2Fstars%2FseuthootDev%2Fterminal-shields%3Flogo%3Dgithub&b=%2Fnpm%2Fv%2Freact%3Flogo%3Dreact&b=%2Fbadge%2Fbuild-passing-brightgreen&b=%2Fgithub%2Flicense%2FseuthootDev%2Fterminal-shields&title=terminal-shields)
+
+```
+https://terminal-shields.vercel.app/stack?b=%2Fgithub%2Fstars%2FseuthootDev%2Fterminal-shields%3Flogo%3Dgithub&b=%2Fnpm%2Fv%2Freact%3Flogo%3Dreact&b=%2Fbadge%2Fbuild-passing-brightgreen&b=%2Fgithub%2Flicense%2FseuthootDev%2Fterminal-shields&title=terminal-shields
+```
+
+- **`b`** (repeat, 1–8): a badge path such as `/npm/v/react` or `/badge/build-passing-brightgreen`. URL-encode each value (`encodeURIComponent`) so it can carry its own query: `/npm/v/react?logo=react&label=react` becomes `b=%2Fnpm%2Fv%2Freact%3Flogo%3Dreact%26label%3Dreact`. Simple paths without `&` also work unencoded.
+- **Per line** (inside `b`): `label`, `color`, `logo`, `logoColor`, `cacheSeconds` and the badge's own options, exactly as on the single badge.
+- **Window** (on `/stack`): `theme` (`amber` default, `green`, `cyan` — sets the line style of every line), `bg` (any [`?bg=` preset](#background-bg) or hex; `powershell` / `cmd` get Windows-style window buttons, everything else macOS-style dots), `title` (window title, default `bash`, empty for none, max 60 chars), `blink=1`, `cacheSeconds`.
+- A line that fails (unknown path, API error) shows `error: …` in its slot; the rest of the window still renders. The cursor sits on the last line only.
+- Cache time is the shortest of the lines' cache times; a window with a failed line is not cached.
+- Lines are resolved inside the service, never fetched over HTTP. `/endpoint`, `/website` and `/badge/dynamic/json` fetch a caller-supplied URL, so they cannot be stacked (nor can `/stack` itself).
+
 ## Examples
 
 - code coverage: ![coverage](https://terminal-shields.vercel.app/badge/coverage-80%25-yellowgreen?theme=cyan)
