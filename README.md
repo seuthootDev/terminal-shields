@@ -166,7 +166,7 @@ https://terminal-shields.vercel.app/static/v1?label=LABEL&message=MESSAGE&color=
 ![license](https://terminal-shields.vercel.app/github/license/USER/REPO?logo=opensourceinitiative&theme=green)
 ```
 
-Named colors follow Shields: `brightgreen`, `green`, `yellow`, `orange`, `red`, `blue`, `grey`, plus hex (`8A2BE2`).
+Named colors follow Shields (`brightgreen`, `green`, `yellow`, `orange`, `red`, `blue`, `grey`) and CSS color names (`purple`, `teal`, `navy`, etc.), plus hex (`8A2BE2`).
 
 ## Live services
 

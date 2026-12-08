@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { formatMetric, formatRelativeDate } from "./format.js";
+import { isNamedColor, isValidColor, toSvgColor } from "./colors.js";
 import { parseBadgePath } from "./parse.js";
 import { buildDisplayText, renderBadge, splitCursor } from "./render.js";
 
@@ -117,4 +118,22 @@ test("renders monochrome logo path matching text color", () => {
   });
   assert.match(svg, new RegExp(`<path d="${path}" fill="#ffbe30"/>`));
   assert.match(svg, /transform="scale\(/);
+});
+
+test("recognizes CSS named colors while preserving Shields mappings", () => {
+  assert.deepEqual(parseBadgePath("build-passing-purple"), {
+    label: "build",
+    message: "passing",
+    color: "purple"
+  });
+  assert.deepEqual(parseBadgePath("license-MIT-navy"), {
+    label: "license",
+    message: "MIT",
+    color: "navy"
+  });
+  assert.equal(isNamedColor("purple"), true);
+  assert.equal(isValidColor("Teal"), true);
+  assert.equal(toSvgColor("purple"), "purple");
+  assert.equal(toSvgColor("Teal"), "teal");
+  assert.equal(toSvgColor("green"), "#78d418");
 });
