@@ -223,6 +223,7 @@ https://terminal-shields.vercel.app/hexpm/dt/:package
 https://terminal-shields.vercel.app/docker/pulls/:user/:repo
 https://terminal-shields.vercel.app/maven-central/v/:group/:artifact
 https://terminal-shields.vercel.app/cocoapods/v/:pod  (example: /cocoapods/v/Alamofire)
+https://terminal-shields.vercel.app/clojars/v/:clojar  (group/artifact or artifact, example: /clojars/v/metosin/reitit)
 https://terminal-shields.vercel.app/react-native-directory/:package
 https://terminal-shields.vercel.app/react-native-directory/@:scope/:package
 https://terminal-shields.vercel.app/docker/last-updated/:user/:repo/:tag?
