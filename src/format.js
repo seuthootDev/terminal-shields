@@ -25,9 +25,10 @@ export function formatRelativeDate(date, now = new Date()) {
 export function formatKbSize(kb) {
   const num = Number(kb);
   if (!Number.isFinite(num) || num < 0) return String(kb);
-  if (num < 1024) return `${Math.round(num)} KB`;
+  const roundedKb = Math.round(num);
+  if (roundedKb < 1024) return `${roundedKb} KB`;
   const mb = num / 1024;
-  if (mb < 1024) return `${mb < 10 ? mb.toFixed(1).replace(/\.0$/, "") : Math.round(mb)} MB`;
+  if (Math.round(mb) < 1024) return `${mb < 10 ? mb.toFixed(1).replace(/\.0$/, "") : Math.round(mb)} MB`;
   const gb = mb / 1024;
   return `${gb < 10 ? gb.toFixed(1).replace(/\.0$/, "") : Math.round(gb)} GB`;
 }
@@ -38,16 +39,13 @@ export function formatMetric(n) {
   if (!Number.isFinite(num)) return String(n);
   const abs = Math.abs(num);
   const sign = num < 0 ? "-" : "";
-  if (abs < 1000) return `${sign}${Math.round(abs)}`;
-  if (abs < 1_000_000) {
-    const scaled = abs / 1000;
-    if (scaled < 10) {
-      const one = scaled.toFixed(1);
-      return one.endsWith(".0") ? `${sign}${Math.round(scaled)}k` : `${sign}${one}k`;
-    }
-    return `${sign}${Math.round(scaled)}k`;
-  }
-  const [divisor, suffix] = abs < 1_000_000_000 ? [1_000_000, "M"] : [1_000_000_000, "B"];
+  const rounded = Math.round(abs);
+  if (rounded < 1000) return `${sign}${rounded}`;
+  const [divisor, suffix] = Math.round(abs / 1000) < 1000
+    ? [1000, "k"]
+    : Math.round(abs / 1_000_000) < 1000
+      ? [1_000_000, "M"]
+      : [1_000_000_000, "B"];
   const scaled = abs / divisor;
   if (scaled < 10) {
     const one = scaled.toFixed(1);
