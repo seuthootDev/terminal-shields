@@ -1,6 +1,6 @@
 {
   "name": "terminal-shields",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Terminal-style SVG badges with the same URL logic as Shields.io",
   "type": "module",
   "main": "src/server.js",
