@@ -187,6 +187,7 @@ https://terminal-shields.vercel.app/github/go-mod/go-version/:user/:repo?branch=
 https://terminal-shields.vercel.app/github/languages/count/:user/:repo
 https://terminal-shields.vercel.app/github/languages/code-size/:user/:repo
 https://terminal-shields.vercel.app/github/sponsors/:user
+https://terminal-shields.vercel.app/liberapay/receives/:entity  (example: /liberapay/receives/Liberapay)
 https://terminal-shields.vercel.app/github/discussions/:user/:repo
 https://terminal-shields.vercel.app/github/check-runs/:user/:repo/:ref
 https://terminal-shields.vercel.app/github/labels/:user/:repo/:name
