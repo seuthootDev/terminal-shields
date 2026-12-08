@@ -7,7 +7,8 @@ import { fetchEndpointBadge } from "./endpoint.js";
 import { homePageHtml } from "./homePage.js";
 import { fetchLogoPath } from "./logo.js";
 import { parseBadgePath } from "./parse.js";
-import { renderBadge } from "./render.js";
+import { renderBadge, renderStack } from "./render.js";
+import { parseStackQuery, pickStackTitle } from "./stack.js";
 import { resolveTheme } from "./themes.js";
 import { fetchWebsiteStatus } from "./website.js";
 
@@ -50,16 +51,17 @@ function pickCacheSeconds(req, fallback) {
   return Math.min(Math.max(Math.round(parsed), fallback), 86400);
 }
 
-async function sendBadge(res, { label, message, color, theme, bg, logo, logoColor, blink = false, maxAge = 3600 }) {
-  let logoPath = null;
-  if (logo) {
-    try {
-      logoPath = await fetchLogoPath(logo);
-    } catch {
-      logoPath = null;
-    }
+async function loadLogo(logo) {
+  if (!logo) return null;
+  try {
+    return await fetchLogoPath(logo);
+  } catch {
+    return null;
   }
+}
 
+async function sendBadge(res, { label, message, color, theme, bg, logo, logoColor, blink = false, maxAge = 3600 }) {
+  const logoPath = await loadLogo(logo);
   const svg = renderBadge({
     label,
     message,
@@ -168,11 +170,15 @@ app.get("/website", async (req, res) => {
 // Live service badges live in src/badges/, one file per service or badge.
 // They load asynchronously, so requests wait for them on the first hit.
 const badgeRouter = express.Router();
+// The same routes again, but a match hands back the route's loader instead of
+// rendering, so /stack can resolve a sub-path without an HTTP round trip.
+const badgeDataRouter = express.Router();
 let badgeLoadError = null;
 const badgesReady = loadBadgeRoutes().then(
   (routes) => {
     for (const { path, load } of routes) {
       badgeRouter.get(path, (req, res) => sendServiceBadge(req, res, () => load(req)));
+      badgeDataRouter.get(path, (req) => req.onBadgeMatch(() => load(req)));
     }
   },
   (error) => {
@@ -180,6 +186,92 @@ const badgesReady = loadBadgeRoutes().then(
     console.error(error);
   }
 );
+
+/** Find the live badge route for `path`; resolves to a loader, or null when nothing matches. */
+async function findLiveLoader(path, query) {
+  await badgesReady;
+  if (badgeLoadError) throw new Error("badges failed to load");
+  return new Promise((resolve, reject) => {
+    const req = { method: "GET", url: path, query, headers: {}, onBadgeMatch: resolve };
+    badgeDataRouter.handle(req, {}, (error) => (error ? reject(error) : resolve(null)));
+  });
+}
+
+/** label / message / colour / logo / cache time for one stack line, as its own badge URL would render it. */
+async function resolveStackLine({ path, query }) {
+  const req = { query };
+  let data;
+  let defaultAge = 1800;
+  const staticMatch = path.match(/^\/badge\/(.+)$/i);
+  if (/^\/static(?:\/v1)?$/i.test(path)) {
+    const message = String(query.message ?? "").trim();
+    if (!message) throw new Error("message required");
+    data = { label: String(query.label ?? "").trim(), message, color: "brightgreen" };
+    defaultAge = 3600;
+  } else if (staticMatch) {
+    data = parseBadgePath(staticMatch[1]);
+    defaultAge = 3600;
+  } else {
+    const load = await findLiveLoader(path, query);
+    if (!load) throw new Error("unknown badge");
+    data = await load();
+  }
+  return {
+    label: pickLabel(req, data.label),
+    message: data.message,
+    color: String(query.color ?? data.color),
+    logo: pickLogo(req) ?? data.logo,
+    logoColor: pickLogoColor(req),
+    maxAge: pickCacheSeconds(req, data.maxAge ?? defaultAge)
+  };
+}
+
+const STACK_ERROR_COLOR = "#dd4343";
+
+app.get("/stack", async (req, res) => {
+  let lines;
+  try {
+    lines = parseStackQuery(req.query);
+  } catch (error) {
+    sendError(res, String(error?.message ?? error));
+    return;
+  }
+
+  const settled = await Promise.allSettled(
+    lines.map((line) => (line.error ? Promise.reject(new Error(line.error)) : resolveStackLine(line)))
+  );
+  const rows = await Promise.all(
+    settled.map(async (result) => {
+      if (result.status === "rejected") {
+        return { label: "error", message: String(result.reason?.message ?? result.reason), fg: STACK_ERROR_COLOR, failed: true };
+      }
+      const line = result.value;
+      return {
+        label: line.label,
+        message: line.message,
+        fg: toSvgColor(line.color) ?? undefined,
+        logoPath: await loadLogo(line.logo),
+        logoColor: line.logoColor,
+        maxAge: line.maxAge
+      };
+    })
+  );
+
+  const svg = renderStack({
+    lines: rows,
+    theme: resolveTheme(req.query.theme)?.name ?? "amber",
+    bg: pickBg(req),
+    title: pickStackTitle(req.query),
+    blink: parseBlink(req.query)
+  });
+  if (rows.some((row) => row.failed)) {
+    res.set("Cache-Control", "no-store");
+  } else {
+    const maxAge = Math.min(...rows.map((row) => row.maxAge));
+    res.set("Cache-Control", `public, max-age=${pickCacheSeconds(req, maxAge)}`);
+  }
+  res.type("image/svg+xml").send(svg);
+});
 
 app.use(async (req, res, next) => {
   await badgesReady;

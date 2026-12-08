@@ -135,3 +135,117 @@ export function renderBadge({
   ${renderText({ x: textX, y: TEXT_Y, fill, filterId, main, cursor, blink: blink && Boolean(cursor) })}
 </svg>`;
 }
+
+const STACK_LINE_H = 18;
+const STACK_TITLE_H = 22;
+const STACK_PAD_X = 10;
+const STACK_PAD_TOP = 8;
+const STACK_PAD_BOTTOM = 7;
+const STACK_DOTS = ["#ff5f56", "#ffbd2e", "#27c93f"];
+const WINDOWS_CHROME = new Set(["powershell", "cmd"]);
+
+/** Blend a #rrggbb colour toward white by `amount` (0..1). */
+function lighten(hex, amount) {
+  const match = String(hex).match(/^#([\da-f]{6})$/i);
+  if (!match) return hex;
+  const channels = [0, 2, 4].map((i) => Number.parseInt(match[1].slice(i, i + 2), 16));
+  return `#${channels
+    .map((c) => Math.round(c + (255 - c) * amount).toString(16).padStart(2, "0"))
+    .join("")}`;
+}
+
+function stackControls({ windows, width, stroke }) {
+  if (!windows) {
+    return STACK_DOTS.map((fill, i) => `<circle cx="${14 + i * 14}" cy="${STACK_TITLE_H / 2}" r="4.5" fill="${fill}"/>`).join("\n  ");
+  }
+  // Windows-style minimise / maximise / close on the right.
+  const y = STACK_TITLE_H / 2;
+  const x = width - 64;
+  const attrs = `stroke="${stroke}" stroke-opacity="0.7" stroke-width="1" fill="none"`;
+  return [
+    `<line x1="${x}" y1="${y}" x2="${x + 9}" y2="${y}" ${attrs}/>`,
+    `<rect x="${x + 22}" y="${y - 4.5}" width="9" height="9" ${attrs}/>`,
+    `<path d="M${x + 44} ${y - 4.5}l9 9M${x + 53} ${y - 4.5}l-9 9" ${attrs}/>`
+  ].join("\n  ");
+}
+
+/**
+ * One terminal window holding several badge lines.
+ * lines: [{ label, message, fg, logoPath, logoColor }]; the cursor sits on the last line only.
+ */
+export function renderStack({ lines, theme = "amber", bg, title = "", blink = false }) {
+  const palette = THEMES[theme] ?? THEMES.amber;
+  const background = resolveBackground(bg) ?? toSvgColor(bg) ?? palette.bg;
+  const bgKey = String(bg ?? "").trim().toLowerCase();
+  const windows = WINDOWS_CHROME.has(bgKey);
+  const filterId = `neon-${palette.name}`;
+  const clipId = `stack-${palette.name}`;
+  const titleText = String(title ?? "");
+
+  const rows = lines.map((line, index) => {
+    const { main } = splitCursor(buildDisplayText({ label: line.label, message: line.message, theme: palette.name }));
+    const last = index === lines.length - 1;
+    return { ...line, main, cursor: last ? CURSOR_SUFFIX : null };
+  });
+  const hasLogo = rows.some((row) => row.logoPath);
+  const logoOffset = hasLogo ? LOGO_SIZE + LOGO_GAP : 0;
+  const longest = Math.max(0, ...rows.map((row) => row.main.length + (row.cursor ?? "").length));
+  const controlsW = windows ? 72 : 56;
+  const width = Math.max(
+    160,
+    Math.ceil(STACK_PAD_X * 2 + logoOffset + longest * CHAR_W),
+    Math.ceil(controlsW * 2 + titleText.length * CHAR_W)
+  );
+  const height = STACK_TITLE_H + STACK_PAD_TOP + rows.length * STACK_LINE_H + STACK_PAD_BOTTOM;
+  const label = rows.map((row) => row.main).join(" | ");
+
+  const body = rows
+    .map((row, index) => {
+      const fill = row.fg ?? palette.fg;
+      const top = STACK_TITLE_H + STACK_PAD_TOP + index * STACK_LINE_H;
+      const textY = top + TEXT_Y - 1;
+      const logo = row.logoPath
+        ? renderLogo({
+            path: row.logoPath,
+            x: STACK_PAD_X,
+            y: top + (STACK_LINE_H - LOGO_SIZE) / 2 - 1,
+            size: LOGO_SIZE,
+            fill: toSvgColor(row.logoColor) ?? fill,
+            filterId
+          })
+        : "";
+      const text = renderText({
+        x: STACK_PAD_X + logoOffset,
+        y: textY,
+        fill,
+        filterId,
+        main: row.main,
+        cursor: row.cursor,
+        blink: blink && Boolean(row.cursor)
+      });
+      return `${logo}${logo ? "\n  " : ""}${text}`;
+    })
+    .join("\n  ");
+
+  const titleMarkup = titleText
+    ? `<text x="${windows ? STACK_PAD_X : width / 2}" y="${STACK_TITLE_H / 2 + 4}" text-anchor="${windows ? "start" : "middle"}" font-family="Courier New, ui-monospace, monospace" font-size="${FONT_SIZE}" fill="${palette.fg}" fill-opacity="0.7">${escapeXml(titleText)}</text>`
+    : "";
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeXml(label)}">
+  <title>${escapeXml(label)}</title>
+  <defs>
+    ${neonFilterDef(filterId)}
+    <clipPath id="${clipId}"><rect width="${width}" height="${height}" rx="6"/></clipPath>
+  </defs>
+  <g clip-path="url(#${clipId})">
+    <rect width="${width}" height="${height}" fill="${background}"/>
+    <rect width="${width}" height="${STACK_TITLE_H}" fill="${lighten(background, 0.1)}"/>
+    <line x1="0" y1="${STACK_TITLE_H}" x2="${width}" y2="${STACK_TITLE_H}" stroke="${palette.fg}" stroke-opacity="0.14" stroke-width="0.5"/>
+  </g>
+  <rect x="0.25" y="0.25" width="${width - 0.5}" height="${height - 0.5}" rx="6" fill="none" stroke="${palette.fg}" stroke-opacity="0.2" stroke-width="0.5"/>
+  ${stackControls({ windows, width, stroke: palette.fg })}
+  ${titleMarkup}
+  ${body}
+</svg>`;
+}
