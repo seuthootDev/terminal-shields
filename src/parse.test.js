@@ -29,6 +29,8 @@ test("decodes dashes and underscores", () => {
     color: "blue"
   });
   assert.equal(parseBadgePath("hello--world-ok-green").label, "hello-world");
+  assert.equal(parseBadgePath("run-eslint_----fix-blue").message, "eslint --fix");
+  assert.equal(parseBadgePath("a----b-msg-blue").label, "a--b");
 });
 
 test("formats one-line themes", () => {
