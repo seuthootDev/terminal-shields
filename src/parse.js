@@ -2,8 +2,8 @@ import { isValidColor } from "./colors.js";
 
 function escapeFormat(text) {
   return String(text ?? "")
-      .replace(/(^|[^_])((?:__)*)_(?!_)/g, "$1$2 ")
-      .replace(/__/g, "_")
+    .replace(/(^|[^_])((?:__)*)_(?!_)/g, "$1$2 ")
+    .replace(/__/g, "_")
 }
 
 function splitDashes(raw) {
@@ -32,12 +32,26 @@ export function parseBadgePath(rawPath) {
     // keep raw
   }
   raw = raw.replace(/\.svg$/i, "").replace(/^\/+/, "");
-  const parts = splitDashes(raw);
-  const last = parts[parts.length - 1] ?? "";
-  const colorPart = last.split("_").pop();
-  const color = isValidColor(colorPart) ? colorPart : null;
-  const messageParts = color ? parts.slice(0, -1) : parts;
-  const label = escapeFormat(messageParts[0] ?? "");
-  const message = escapeFormat(messageParts.slice(1).join("-") || "");
-  return { label, message, color };
+
+  const parts = splitDashes(raw).filter((part, index, all) => !(part === "" && index === all.length - 1));
+  if (parts.length < 2) {
+    throw new Error("Badge path must be label-message-color or message-color");
+  }
+
+  let color = parts[parts.length - 1];
+  let body = parts.slice(0, -1);
+  if (!isValidColor(color) && body.length >= 1) {
+    body = parts;
+    color = "brightgreen";
+  }
+
+  if (body.length === 1) {
+    return { label: "", message: escapeFormat(body[0]), color };
+  }
+
+  return {
+    label: escapeFormat(body.slice(0, -1).join("-")),
+    message: escapeFormat(body[body.length - 1]),
+    color
+  };
 }
