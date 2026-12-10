@@ -3,8 +3,7 @@ import { isValidColor } from "./colors.js";
 function escapeFormat(text) {
   return String(text ?? "")
     .replace(/(^|[^_])((?:__)*)_(?!_)/g, "$1$2 ")
-    .replace(/__/g, "_")
-    .replace(/--/g, "-");
+    .replace(/__/g, "_");
 }
 
 function splitDashes(raw) {
