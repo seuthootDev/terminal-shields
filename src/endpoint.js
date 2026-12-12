@@ -56,6 +56,9 @@ export function parseEndpointPayload(json, overrides = {}) {
   if (typeof json.namedLogo === "string" && json.namedLogo.trim()) {
     result.logo = json.namedLogo.trim();
   }
+  if (typeof json.logoColor === "string" && json.logoColor.trim()) {
+    result.logoColor = json.logoColor.trim();
+  }
   const cacheSeconds = Number(json.cacheSeconds);
   if (Number.isFinite(cacheSeconds) && cacheSeconds > 0) {
     result.maxAge = Math.max(MIN_CACHE_SECONDS, Math.round(cacheSeconds));

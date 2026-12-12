@@ -349,7 +349,7 @@ Append `?label=` to any live service badge to replace its label, for example `/g
 { "schemaVersion": 1, "label": "hello", "message": "sweet world", "color": "orange" }
 ```
 
-`label`, `color`, `namedLogo` (a Simple Icons slug), `isError` and `cacheSeconds` (300s minimum) are honored; `?theme=`, `?bg=`, `?logo=`, `?color=` still override. `?message=` replaces the endpoint's message (URL-encode spaces and symbols) unless the payload sets `isError: true`; an empty `?message=` is rejected.
+`label`, `color`, `namedLogo` (a Simple Icons slug), `logoColor`, `isError` and `cacheSeconds` (300s minimum) are honored; `?theme=`, `?bg=`, `?logo=`, `?logoColor=`, `?color=` still override. `?message=` replaces the endpoint's message (URL-encode spaces and symbols) unless the payload sets `isError: true`; an empty `?message=` is rejected.
 
 `badge/dynamic/json` fetches any JSON and picks a value with [JSONPath](https://github.com/JSONPath-Plus/JSONPath) (`?query=$.version`); multiple matches are joined with `, `. `?label=`, `?prefix=`, `?suffix=` and the usual `?color=`/`?theme=` apply. Like Shields, script expressions (`?()`) are disabled.
 
