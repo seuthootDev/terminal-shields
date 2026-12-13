@@ -35,7 +35,9 @@ function pickLogo(req) {
 }
 
 function pickLogoColor(req, fallback) {
-  return toSvgColor(req.query.logoColor ?? fallback);
+  // A blank ?logoColor= keeps the endpoint's colour, like a blank ?logo= keeps namedLogo.
+  const raw = String(req.query.logoColor ?? "").trim();
+  return toSvgColor(raw || fallback);
 }
 
 function pickLabel(req, fallback) {
