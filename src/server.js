@@ -34,8 +34,10 @@ function pickLogo(req) {
   return raw || undefined;
 }
 
-function pickLogoColor(req) {
-  return toSvgColor(String(req.query.logoColor ?? "").trim());
+function pickLogoColor(req, fallback) {
+  // A blank ?logoColor= keeps the endpoint's colour, like a blank ?logo= keeps namedLogo.
+  const raw = String(req.query.logoColor ?? "").trim();
+  return toSvgColor(raw || fallback);
 }
 
 function pickLabel(req, fallback) {
@@ -98,7 +100,7 @@ async function sendServiceBadge(req, res, loader) {
       theme: pickTheme(req, color),
       bg: pickBg(req),
       logo: pickLogo(req) ?? data.logo,
-      logoColor: pickLogoColor(req),
+      logoColor: pickLogoColor(req, data.logoColor),
       blink: parseBlink(req.query),
       maxAge: pickCacheSeconds(req, data.maxAge ?? 1800)
     });

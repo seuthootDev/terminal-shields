@@ -69,6 +69,15 @@ test("top language picks largest share", () => {
   assert.equal(topLanguage(undefined), null);
 });
 
+test("endpoint keeps only non-empty string logo colours", () => {
+  const payload = { schemaVersion: 1, message: "passing" };
+  assert.equal(parseEndpointPayload({ ...payload, logoColor: " red " }).logoColor, "red");
+  for (const logoColor of ["", "  ", 42, null]) {
+    assert.ok(!("logoColor" in parseEndpointPayload({ ...payload, logoColor })));
+  }
+  assert.ok(!("logoColor" in parseEndpointPayload(payload)));
+});
+
 test("endpoint payload maps Shields schema", () => {
   assert.deepEqual(
     parseEndpointPayload({ schemaVersion: 1, label: "hello", message: "sweet world", color: "orange" }),

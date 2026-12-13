@@ -68,6 +68,42 @@ test("?logoColor= paints the logo without changing the text colour", async (t) =
   });
 });
 
+test("endpoint logoColor paints the logo unless the query overrides it", async (t) => {
+  const realFetch = globalThis.fetch;
+  t.mock.method(globalThis, "fetch", async () =>
+    Response.json({ schemaVersion: 1, message: "passing", namedLogo: "github", logoColor: "red" })
+  );
+  const server = app.listen(0, "127.0.0.1");
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+  await once(server, "listening");
+  const url = `http://127.0.0.1:${server.address().port}/endpoint?url=https://example.org/badge.json&theme=amber`;
+
+  const badge = await realFetch(url);
+  assert.equal(fills(await badge.text()).logo, "#ff5555");
+  const override = await realFetch(url + "&logoColor=00ff00");
+  assert.equal(fills(await override.text()).logo, "#00ff00");
+  const unknown = await realFetch(url + "&logoColor=banana");
+  const { logo, text } = fills(await unknown.text());
+  assert.equal(logo, text);
+  const blank = await realFetch(url + "&logoColor=%20");
+  assert.equal(fills(await blank.text()).logo, "#ff5555");
+});
+
+test("endpoint without logoColor keeps the logo in the text colour", async (t) => {
+  const realFetch = globalThis.fetch;
+  t.mock.method(globalThis, "fetch", async () =>
+    Response.json({ schemaVersion: 1, message: "passing", namedLogo: "github" })
+  );
+  const server = app.listen(0, "127.0.0.1");
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+  await once(server, "listening");
+  const url = `http://127.0.0.1:${server.address().port}/endpoint?url=https://example.org/badge.json&theme=amber`;
+
+  const { logo, text } = fills(await (await realFetch(url)).text());
+  assert.ok(logo, "logo is rendered");
+  assert.equal(logo, text);
+});
+
 test("?label= overrides the label on a live service badge", async (t) => {
   const realFetch = globalThis.fetch;
   t.mock.method(globalThis, "fetch", async (url, ...args) => {
