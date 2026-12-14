@@ -1,4 +1,4 @@
-import { versionColor } from "./registryVersions.js";
+import { addV, versionColor } from "./registryVersions.js";
 
 const NPM_REGISTRY = "https://registry.npmjs.org";
 
@@ -31,7 +31,7 @@ export async function fetchNpmVersion(packageName, tag = "latest") {
 
   return {
     label: tag === "latest" ? "npm" : `npm@${tag}`,
-    message: `v${String(version).replace(/^v/i, "")}`,
+    message: addV(String(version).replace(/^v/i, "")),
     color: versionColor(version)
   };
 }
