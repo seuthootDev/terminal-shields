@@ -33,3 +33,20 @@ test("badge routes are served, and route patterns still apply", async (t) => {
   assert.match(await (await fetch(`${base}/github/issues/detail/state/u/r/abc`)).text(), /unknown badge/i);
   assert.doesNotMatch(await (await fetch(`${base}/github/issues/detail/state/u/r/123`)).text(), /unknown badge/i);
 });
+
+test("crates.io version routes render pre-1.0 orange unless the request overrides color", async (t) => {
+  const realFetch = globalThis.fetch;
+  t.mock.method(globalThis, "fetch", async (url, ...args) =>
+    String(url).startsWith("http://127.0.0.1") ? realFetch(url, ...args) :
+      Response.json({ crate: { max_stable_version: "0.8.5" } })
+  );
+  const server = app.listen(0, "127.0.0.1");
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+  await once(server, "listening");
+  const base = `http://127.0.0.1:${server.address().port}/crates/v/rand`;
+  const defaultSvg = await (await fetch(base)).text();
+  assert.match(defaultSvg, /v0\.8\.5/);
+  assert.match(defaultSvg, /fill="#ff8844"/i);
+  const overrideSvg = await (await fetch(`${base}?color=red`)).text();
+  assert.match(overrideSvg, /fill="#ff5555"/i);
+});
